@@ -19,6 +19,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final _formkey = GlobalKey<FormState>();
   final _email_controller = TextEditingController();
   final _password_controller = TextEditingController();
+  final _confirm_password_controller = TextEditingController();
   final _name_controller = TextEditingController();
   var _authType = AuthFormType.login;
 
@@ -29,7 +30,7 @@ class _AuthScreenState extends State<AuthScreen> {
       child: Scaffold(
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 25),
             child: Form(
               key: _formkey,
               child: SingleChildScrollView(
@@ -46,7 +47,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       color: Colors.black,
                     ),
                     const Gap(100),
-                
+
                     if (_authType == AuthFormType.sign)
                       CustomTextfield(
                         textInputType: TextInputType.name,
@@ -55,7 +56,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         controller: _name_controller,
                       ),
                     const Gap(30),
-                
+
                     CustomTextfield(
                       textInputType: TextInputType.emailAddress,
                       hint: "Enter your email",
@@ -68,15 +69,40 @@ class _AuthScreenState extends State<AuthScreen> {
                       hint: "Enter Your Password",
                       label: "Password",
                       controller: _password_controller,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Enter Your password.";
+                        }
+                        if (value.length < 8) {
+                          return "Password must be at least 8 characters.";
+                        }
+                        return null;
+                      },
                       ispassword: true,
                     ),
+                    const Gap(30),
+                    if (_authType == AuthFormType.sign)
+                      CustomTextfield(
+                        validator: (value){
+                          if(value == null ||value.isEmpty)
+                            {return "Please confirm your password.";};
+                          if(value != _password_controller.text)
+                            return "Passwords do not match.";
+                        },
+                        hint: "Enter Your Confirm password",
+                        label: "Confirm Password",
+                        controller: _confirm_password_controller,
+                      ),
                     const Gap(10),
                     if (_authType == AuthFormType.login)
                       Align(
                         alignment: Alignment.centerRight,
                         child: CustomTextbotton(
                           tittle: "Forget Your Password ?",
-                          ontap: () {},
+
+                          ontap: () {
+                            Navigator.pushNamed(context, '/forget_pass');
+                          },
                         ),
                       ),
                     const Gap(40),
@@ -84,9 +110,12 @@ class _AuthScreenState extends State<AuthScreen> {
                       tittle: _authType == AuthFormType.login
                           ? "Login"
                           : "Sign in",
-                      ontap: () {},
+                      ontap: () {
+                        if (_formkey.currentState!.validate()) ;
+                      },
                     ),
                     const Gap(20),
+
                     Align(
                       alignment: Alignment.center,
                       child: CustomTextbotton(
@@ -106,28 +135,34 @@ class _AuthScreenState extends State<AuthScreen> {
                         },
                       ),
                     ),
-                
+
                     const Gap(80),
                     Center(
                       child: CustomText(
-                        tittle:_authType== AuthFormType.sign? "Or sign up with social account":"Or Login with social account",
+                        tittle: _authType == AuthFormType.sign
+                            ? "Or sign up with social account"
+                            : "Or Login with social account",
                         font: 15,
                         fontWeight: .normal,
                         color: Colors.black,
                       ),
                     ),
                     const Gap(20),
+
+                    /// Social Login
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CustomBottonSocial(
                           icon: FontAwesomeIcons.facebook,
                           color: Colors.blue,
+                          ontap: () {},
                         ),
                         const Gap(15),
                         CustomBottonSocial(
                           icon: FontAwesomeIcons.google,
                           color: Colors.red,
+                          ontap: () {},
                         ),
                       ],
                     ),

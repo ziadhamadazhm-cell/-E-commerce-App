@@ -7,7 +7,7 @@ class CustomTextfield extends StatefulWidget {
     required this.hint,
     required this.label,
     required this.controller,
-    this.ispassword = false, this.textInputType,
+    this.ispassword = false, this.textInputType, this.validator,
   });
 
   final String hint;
@@ -15,6 +15,7 @@ class CustomTextfield extends StatefulWidget {
   final TextEditingController controller;
   final bool ispassword;
   final TextInputType? textInputType;
+  final String? Function(String?)? validator;
 
   @override
   State<CustomTextfield> createState() => _CustomTextfieldState();
@@ -31,13 +32,18 @@ class _CustomTextfieldState extends State<CustomTextfield> {
       keyboardType:widget.textInputType,
       obscureText: widget.ispassword&&isObscure,
       controller: widget.controller,
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'the ${widget.hint} is required';
-        }
+        /// if not use val in auth_page
+      /// return function
+        validator: widget.validator ?? (value) {
+          if (value == null || value.isEmpty) {
+            return ' ${widget.hint}.';
+          }
 
-        return null;
-      },
+          return null;
+        },
+
+
+
       decoration: InputDecoration(
         suffixIcon: widget.ispassword
             ? IconButton(
@@ -57,6 +63,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: Colors.black87)
         ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: Colors.grey),
