@@ -1,4 +1,5 @@
 import 'package:e_commerce_app/utilitles/enums.dart';
+import 'package:e_commerce_app/utilitles/routs.dart';
 import 'package:e_commerce_app/views/screens/widgets/custom_botton.dart';
 import 'package:e_commerce_app/views/screens/widgets/custom_botton_social.dart';
 import 'package:e_commerce_app/views/screens/widgets/custom_text.dart';
@@ -22,6 +23,35 @@ class _AuthScreenState extends State<AuthScreen> {
   final _confirm_password_controller = TextEditingController();
   final _name_controller = TextEditingController();
   var _authType = AuthFormType.login;
+  final _nameFocasNode = FocusNode();
+  final _emailFocasNode = FocusNode();
+  final _passFocasNode = FocusNode();
+  final _consfirm_passFocasNode = FocusNode();
+
+  @override
+  void dispose() {
+    _email_controller.dispose();
+    _password_controller.dispose();
+    _confirm_password_controller.dispose();
+    _name_controller.dispose();
+
+    @override
+    void dispose() {
+      _email_controller.dispose();
+      _password_controller.dispose();
+      _confirm_password_controller.dispose();
+      _name_controller.dispose();
+
+      _nameFocasNode.dispose();
+      _emailFocasNode.dispose();
+      _passFocasNode.dispose();
+      _consfirm_passFocasNode.dispose();
+
+      super.dispose();
+    }
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,21 +80,50 @@ class _AuthScreenState extends State<AuthScreen> {
 
                     if (_authType == AuthFormType.sign)
                       CustomTextfield(
+                        focusNode: _nameFocasNode,
+                        TextinputAction: .next,
+                        onEditingComplete: () {
+                          if (_authType == AuthFormType.sign) {
+                            FocusScope.of(
+                              context,
+                            ).requestFocus(_emailFocasNode);
+                          }
+                        },
+
                         textInputType: TextInputType.name,
                         hint: "Enter Your Name",
                         label: "Name",
                         controller: _name_controller,
+                        validator: (value) {
+                          if (value == null || value.isEmpty)
+                            return "Enter Your Name";
+                        },
                       ),
                     const Gap(30),
 
                     CustomTextfield(
+                      TextinputAction: .next,
+
+                      focusNode: _emailFocasNode,
+                      onEditingComplete: () =>
+                          FocusScope.of(context).requestFocus(_passFocasNode),
                       textInputType: TextInputType.emailAddress,
                       hint: "Enter your email",
                       label: "Email",
                       controller: _email_controller,
+                      validator: (value) {
+                        if (value == null || value.isEmpty)
+                          return "Enter Your Email";
+                      },
                     ),
                     const Gap(30),
                     CustomTextfield(
+                      TextinputAction: .next,
+
+                      focusNode: _passFocasNode,
+                      onEditingComplete: () => FocusScope.of(
+                        context,
+                      ).requestFocus(_consfirm_passFocasNode),
                       textInputType: TextInputType.visiblePassword,
                       hint: "Enter Your Password",
                       label: "Password",
@@ -83,11 +142,27 @@ class _AuthScreenState extends State<AuthScreen> {
                     const Gap(30),
                     if (_authType == AuthFormType.sign)
                       CustomTextfield(
-                        validator: (value){
-                          if(value == null ||value.isEmpty)
-                            {return "Please confirm your password.";};
-                          if(value != _password_controller.text)
+                        TextinputAction: .next,
+
+                        onEditingComplete: () {
+                          if (_authType == AuthFormType.sign) {
+                            FocusScope.of(
+                              context,
+                            ).requestFocus(_consfirm_passFocasNode);
+                          } else {
+                            FocusScope.of(context).unfocus();
+                          }
+                        },
+                        ispassword: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return "Please confirm your password.";
+                          }
+                          ;
+                          if (value != _password_controller.text) {
                             return "Passwords do not match.";
+                          }
+                          return null;
                         },
                         hint: "Enter Your Confirm password",
                         label: "Confirm Password",
@@ -101,7 +176,15 @@ class _AuthScreenState extends State<AuthScreen> {
                           tittle: "Forget Your Password ?",
 
                           ontap: () {
-                            Navigator.pushNamed(context, '/forget_pass');
+                            // Reset all form fields and clear validation errors
+                            _formkey.currentState!.reset();
+                            _email_controller.clear();
+                            _name_controller.clear();
+                            _password_controller.clear();
+                            _confirm_password_controller.clear();
+                            Navigator.of(
+                              context,
+                            ).pushNamed(AppRouts.ForgetPassPageRoute);
                           },
                         ),
                       ),
@@ -111,7 +194,10 @@ class _AuthScreenState extends State<AuthScreen> {
                           ? "Login"
                           : "Sign in",
                       ontap: () {
-                        if (_formkey.currentState!.validate()) ;
+                        if (_formkey.currentState!.validate()) {
+                          Navigator.of(context).pushNamed(AppRouts.Root);
+                        }
+                        ;
                       },
                     ),
                     const Gap(20),
@@ -123,14 +209,18 @@ class _AuthScreenState extends State<AuthScreen> {
                             ? "Don\'t Have A Account ? Sign In"
                             : "Have A Account ? Login",
                         ontap: () {
+                          // Reset all form fields and clear validation errors
+                          _formkey.currentState!.reset();
+
+                          /// clear all fields after login :sign
+                          _email_controller.clear();
+                          _password_controller.clear();
+                          _confirm_password_controller.clear();
+                          _name_controller.clear();
                           setState(() {
-                            ///if page = login convert to sign
-                            if (_authType == AuthFormType.login) {
-                              _authType = AuthFormType.sign;
-                            } else {
-                              ///if page =sign convert to login
-                              _authType = AuthFormType.login;
-                            }
+                            _authType = _authType == AuthFormType.login
+                                ? AuthFormType.sign
+                                : AuthFormType.login;
                           });
                         },
                       ),
