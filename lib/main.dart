@@ -27,7 +27,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       onGenerateRoute:onGenrated ,
-      initialRoute: AppRouts.AuthPageRoute,
+      initialRoute: AppRouts.AuthPageRoute
+      ,
     );
   }
 }

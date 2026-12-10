@@ -1,8 +1,10 @@
-import 'package:e_commerce_app/views/screens/widgets/custom_botton.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_text.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_textfield.dart';
+
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+
+import '../widgets/auth_widgets/custom_textfield.dart';
+import '../widgets/consts/custom_botton.dart';
+import '../widgets/consts/custom_text.dart';
 
 class ForgetPassPage extends StatelessWidget {
   ForgetPassPage({super.key});

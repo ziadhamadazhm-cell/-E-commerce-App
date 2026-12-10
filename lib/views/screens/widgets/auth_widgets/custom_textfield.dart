@@ -1,5 +1,6 @@
-import 'package:e_commerce_app/views/screens/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
+
+import '../consts/custom_text.dart';
 
 class CustomTextfield extends StatefulWidget {
   const CustomTextfield({

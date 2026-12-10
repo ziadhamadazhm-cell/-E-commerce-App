@@ -1,6 +1,7 @@
-import 'package:e_commerce_app/views/screens/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+
+import '../../views/screens/widgets/consts/custom_text.dart';
 
 class TabPlaceholderView extends StatelessWidget {
   const TabPlaceholderView({

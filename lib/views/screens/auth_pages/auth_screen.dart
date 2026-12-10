@@ -1,13 +1,15 @@
 import 'package:e_commerce_app/utilitles/enums.dart';
 import 'package:e_commerce_app/utilitles/routs.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_botton.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_botton_social.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_text.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_textbotton.dart';
-import 'package:e_commerce_app/views/screens/widgets/custom_textfield.dart';
+
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
+
+import '../widgets/auth_widgets/custom_botton_social.dart';
+import '../widgets/auth_widgets/custom_textfield.dart';
+import '../widgets/consts/custom_botton.dart';
+import '../widgets/consts/custom_text.dart';
+import '../widgets/consts/custom_textbotton.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -142,7 +144,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     const Gap(30),
                     if (_authType == AuthFormType.sign)
                       CustomTextfield(
-                        TextinputAction: .next,
+                        TextinputAction: .done,
 
                         onEditingComplete: () {
                           if (_authType == AuthFormType.sign) {
